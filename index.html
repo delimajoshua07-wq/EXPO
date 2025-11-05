@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatbot Pariwisata Kota Ambon</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #e0f7fa, #ffffff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .chat-container {
+      width: 430px;
+      height: 670px;
+      background-color: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background-color: #00796b;
+      color: white;
+      padding: 16px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 19px;
+    }
+
+    .chat-box {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      scroll-behavior: smooth;
+    }
+
+    .message {
+      max-width: 85%;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .bot-message {
+      background-color: #e0f2f1;
+      align-self: flex-start;
+      color: #004d40;
+    }
+
+    .user-message {
+      background-color: #00796b;
+      align-self: flex-end;
+      color: white;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ddd;
+      background-color: #fafafa;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .chat-input button {
+      background-color: #00796b;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .chat-input button:hover {
+      background-color: #004d40;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">💬 Chatbot Wisata Kota Ambon 🌴</div>
+    <div class="chat-box" id="chat-box">
+      <div class="message bot-message">
+        Halo! 👋 Saya asisten wisata digital Pulau Ambon dari kelompok sembilan.  
+        
+        Kamu bisa tanya tentang “Tempat Wisata di Ambon”, “Pantai di Ambon”, “Air terjun di Ambon”, atau “Kuliner Khas Ambon”.
+        
+        Ketik nama tempat wisata untuk info detail! Terimakasih
+      </div>
+    </div>
+
+    <div class="chat-input">
+      <input type="text" id="user-input" placeholder="Ketik pesan di sini..." />
+      <button onclick="sendMessage()">Kirim</button>
+    </div>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chat-box");
+    const userInput = document.getElementById("user-input");
+
+    function sendMessage() {
+      const message = userInput.value.trim();
+      if (message === "") return;
+      appendMessage(message, "user");
+      userInput.value = "";
+
+      setTimeout(() => {
+        const reply = getBotResponse(message);
+        appendMessage(reply, "bot");
+      }, 600);
+    }
+
+    function appendMessage(text, sender) {
+      const messageDiv = document.createElement("div");
+      messageDiv.classList.add("message", sender === "bot" ? "bot-message" : "user-message");
+      messageDiv.innerText = text;
+      chatBox.appendChild(messageDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function getBotResponse(input) {
+      // Normalisasi input agar bebas tanda kutip dan huruf besar
+      input = input.toLowerCase().replace(/["']/g, "").trim();
+
+      // ** DETAIL TEMPAT WISATA (BARU DAN LAMA) **
+      
+      // Pantai Natsepa
+      if (input.includes("pantai natsepa")) {
+        return "📍 Pantai Natsepa\n" +
+          "🗺 Lokasi: Desa Suli, ±18 km dari pusat Kota Ambon\n" +
+          "📖 Deskripsi: Pantai paling terkenal di Ambon, pasir putih dan air laut jernih.\n" +
+          "✨ Daya Tarik: Rujak Natsepa, berenang, banana boat, sunset.\n" +
+          "🕐 Jam Operasional: 07.00–18.00 WIT\n" +
+          "💰 Tiket Masuk: Dewasa Rp10.000 | Anak-anak Rp5.000\n" +
+          "🏕 Fasilitas: Toilet, kamar bilas, mushola, parkir, penginapan: The Natsepa Resort 🌴\n" +
+          "⭐ Rating: 4.6/5 (Google Maps)";
+      }
+
+      // Pantai Liang
+      if (input.includes("pantai liang")) {
+        return "📍 Pantai Liang (Pantai Hunimua)\n" +
+          "🗺 Lokasi: Desa Liang, Kec. Salahutu, Maluku Tengah\n" +
+          "📖 Deskripsi: Air laut jernih & ombak tenang. Pernah dinobatkan sebagai pantai terindah di Indonesia (PBB tahun 1991).\n" +
+          "✨ Daya Tarik: Snorkeling, berenang, suasana damai.\n" +
+          "🕐 Jam Operasional: 08.00–17.30 WIT\n" +
+          "💰 Tiket Masuk: Dewasa Rp15.000 | Anak-anak Rp10.000\n" +
+          "🏕 Fasilitas: Gazebo, toilet, kamar ganti, warung makan.\n" +
+          "⭐ Rating: 4.7/5 (Google Maps)";
+      }
+
+      // Pantai Pintu Kota
+      if (input.includes("pantai pintu kota")) {
+        return "📍 Pantai Pintu Kota\n" +
+          "🗺 Lokasi: Desa Airlouw, Kec. Nusaniwe, Ambon\n" +
+          "📖 Deskripsi: Tebing karang besar dengan lubang alami (seperti 'pintu').\n" +
+          "✨ Daya Tarik: Spot foto ikonik, diving/snorkeling, laut biru.\n" +
+          "🕐 Jam Operasional: 07.00–18.00 WIT\n" +
+          "💰 Tiket Masuk: Dewasa Rp10.000 | Anak-anak Rp5.000\n" +
+          "🏕 Fasilitas: Toilet, parkir, warung makan, gazebo.\n" +
+          "⭐ Rating: 4.5/5 (Google Maps)";
+      }
+      
+      // Pantai Namalatu (BARU)
+      if (input.includes("pantai namalatu")) {
+        return "📍 Pantai Namalatu\n" +
+          "🗺 Lokasi: Desa Latuhalat, Kec. Nusaniwe, Ambon\n" +
+          "📖 Deskripsi: Pantai berbatu karang yang indah dengan air yang sangat jernih.\n" +
+          "✨ Daya Tarik: Snorkeling, diving, pemandangan ke Laut Banda.\n" +
+          "🕐 Jam Operasional: 07.00–18.00 WIT\n" +
+          "💰 Tiket Masuk: Rp5.000/orang\n" +
+          "🏕 Fasilitas: Gazebo, warung makan, penginapan kecil, toilet.\n" +
+          "⭐ Rating: 4.3/5 (Google Maps)";
+      }
+
+      // Air Terjun Taeno
+      if (input.includes("air terjun taeno")) {
+        return "📍 Air Terjun Taeno\n" +
+          "🗺 Lokasi: Desa Taeno, Kec. Baguala, Ambon\n" +
+          "📖 Deskripsi: Air terjun alami di tengah hutan yang sejuk. Perlu trekking ringan.\n" +
+          "✨ Daya Tarik: Trekking ringan, fotografi alam, suasana tenang.\n" +
+          "🕐 Jam Operasional: 07.00–17.00 WIT\n" +
+          "💰 Tiket Masuk: Rp5.000/orang\n" +
+          "🏕 Fasilitas: Parkir, tempat duduk alami, warung kecil.\n" +
+          "⭐ Rating: 4.6/5 (Google Maps)";
+      }
+
+      // Air Terjun Ureng
+      if (input.includes("air terjun ureng")) {
+        return "📍 Air Terjun Ureng\n" +
+          "🗺 Lokasi: Negeri Ureng, Kec. Leihitu Barat, Ambon\n" +
+          "📖 Deskripsi: Air terjun bertingkat di hutan alami, memiliki kolam air jernih di bawahnya.\n" +
+          "✨ Daya Tarik: Spot foto, kolam alami untuk berendam, suasana asri.\n" +
+          "🕐 Jam Operasional: 07.00–17.00 WIT\n" +
+          "💰 Tiket Masuk: Rp5.000/orang\n" +
+          "🏕 Fasilitas: Parkir sederhana, toilet alami.\n" +
+          "⭐ Rating: 4.4/5 (Google Maps)";
+      }
+      
+      // Lubang Buaya Morella (BARU)
+      if (input.includes("lubang buaya morella") || input.includes("lubang buaya")) {
+        return "📍 Lubang Buaya Morella\n" +
+          "🗺 Lokasi: Desa Morella, Kec. Leihitu, Maluku Tengah\n" +
+          "📖 Deskripsi: Gua alam di pinggir laut yang konon dihuni oleh buaya laut, cocok untuk foto.\n" +
+          "✨ Daya Tarik: Pemandangan laut lepas, spot foto unik, mitos lokal.\n" +
+          "🕐 Jam Operasional: 08.00–17.00 WIT\n" +
+          "💰 Tiket Masuk: Gratis (biasanya ada biaya parkir/sumbangan sukarela)\n" +
+          "🏕 Fasilitas: Parkir sederhana, beberapa warung kecil.\n" +
+          "⭐ Rating: 4.4/5 (Google Maps)";
+      }
+      
+      // Museum Siwalima (BARU)
+      if (input.includes("museum siwalima")) {
+        return "📍 Museum Siwalima\n" +
+          "🗺 Lokasi: Kawasan Taman Makam Pahlawan Kapahaha, Ambon\n" +
+          "📖 Deskripsi: Museum yang menyimpan koleksi sejarah, budaya, dan bahari Maluku.\n" +
+          "✨ Daya Tarik: Peninggalan budaya Maluku, miniatur rumah adat, koleksi biota laut.\n" +
+          "🕐 Jam Operasional: Senin–Jumat, 08.00–16.00 WIT\n" +
+          "💰 Tiket Masuk: Rp5.000/orang\n" +
+          "🏕 Fasilitas: Parkir, toilet, pemandu (jika beruntung).\n" +
+          "⭐ Rating: 4.5/5 (Google Maps)";
+      }
+      
+      // Gong Perdamaian Dunia (BARU)
+      if (input.includes("gong perdamaian") || input.includes("gong perdamaian dunia")) {
+        return "📍 Gong Perdamaian Dunia\n" +
+          "🗺 Lokasi: Jln. Slamet Riyadi, Uritetu, Sirimau (Pusat Kota Ambon)\n" +
+          "📖 Deskripsi: Monumen perdamaian dengan gong besar yang mencantumkan nama-nama korban konflik.\n" +
+          "✨ Daya Tarik: Ikon perdamaian, spot foto, taman kota yang nyaman.\n" +
+          "🕐 Jam Operasional: 24 Jam (Area luar)\n" +
+          "💰 Tiket Masuk: Gratis\n" +
+          "🏕 Fasilitas: Area duduk, parkir, dekat dengan pusat perbelanjaan.\n" +
+          "⭐ Rating: 4.6/5 (Google Maps)";
+      }
+      
+      // Benteng Victoria (BARU)
+      if (input.includes("benteng victoria")) {
+        return "📍 Benteng Victoria\n" +
+          "🗺 Lokasi: Jln. Slamet Riyadi, Uritetu, Sirimau (Pusat Kota Ambon)\n" +
+          "📖 Deskripsi: Benteng peninggalan Portugis dan Belanda, benteng tertua di Ambon.\n" +
+          "✨ Daya Tarik: Sejarah, spot foto, pemandangan Pelabuhan Ambon.\n" +
+          "🕐 Jam Operasional: 08.00–17.00 WIT\n" +
+          "💰 Tiket Masuk: Gratis (di bawah pengawasan TNI)\n" +
+          "🏕 Fasilitas: Parkir, area terbuka.\n" +
+          "⭐ Rating: 4.4/5 (Google Maps)";
+      }
+      
+      // Benteng Amsterdam Hila (BARU)
+      if (input.includes("benteng amsterdam") || input.includes("benteng amsterdam hila")) {
+        return "📍 Benteng Amsterdam Hila\n" +
+          "🗺 Lokasi: Desa Hila, Kec. Leihitu, Maluku Tengah\n" +
+          "📖 Deskripsi: Benteng bersejarah peninggalan Belanda yang masih terawat baik.\n" +
+          "✨ Daya Tarik: Arsitektur kolonial, koleksi benda bersejarah, pemandangan indah.\n" +
+          "🕐 Jam Operasional: 08.00–17.00 WIT\n" +
+          "💰 Tiket Masuk: Rp5.000/orang\n" +
+          "🏕 Fasilitas: Pemandu lokal, parkir, toilet.\n" +
+          "⭐ Rating: 4.4/5 (Google Maps)";
+      }
+      
+      // ** Sapaan dasar **
+      if (input.includes("halo") || input.includes("hai") || input.includes("hei") || input === "terimakasih") {
+        return "Halo juga! 👋 Apa kabar? Mau cari wisata, pantai, air terjun, atau kuliner di Kota Ambon? Ketik 'wisata di Ambon' untuk melihat daftar lengkapnya!";
+      }
+
+      // ** Daftar wisata umum **
+      if (input.includes("wisata") || input.includes("tempat") || input.includes("pantai") || input.includes("air terjun")) {
+        return "🌴 Tempat Wisata di Kota Ambon:\n" +
+          "• Pantai Natsepa 🏖\n" +
+          "• Pantai Liang 🌅\n" +
+          "• Pantai Pintu Kota 🌉\n" +
+          "• Pantai Namalatu 🌴\n" +
+          "• Air Terjun Ureng 💦\n" +
+          "• Air Terjun Taeno 🌿\n" +
+          "• Lubang Buaya Morella 🦎\n" +
+          "• Museum Siwalima 🏛\n" +
+          "• Gong Perdamaian Dunia 🕊\n" +
+          "• Benteng Victoria ⚔\n" +
+          "• Benteng Amsterdam Hila 🏰\n\n" +
+          "Ketik nama tempat (misalnya: Pantai Namalatu) untuk info lebih detail 📍";
+      }
+
+      // ** Kuliner **
+      if (input.includes("kuliner") || input.includes("makanan")) {
+        return "🍽 Kuliner Khas Ambon:\n" +
+          "• Papeda kuah kuning 🍛 (Makanan pokok dari sagu)\n" +
+          "• Ikan Asar 🐟 (Ikan cakalang asap)\n" +
+          "• Rujak Natsepa 🥗 (Rujak buah dengan bumbu khas)\n" +
+          "• Sagu gula 🍬 (Camilan manis dari sagu)\n" +
+          "• Kohu-Kohu 🥒 (Sejenis urap sayur)\n" +
+          "• Nasi Kuning Begadang 🍚\n" +
+          "• Pisang Asar 🍌\n" +
+          "• Sambal Colo-colo 🌶 (Sambal segar dengan tomat dan cabai)";
+      }
+
+      // ** Hotel **
+      if (input.includes("hotel") || input.includes("penginapan")) {
+        return "🏨 Rekomendasi Hotel di Ambon:\n" +
+          "• The Natsepa Resort 🌴\n" +
+          "• Swiss-Belhotel Ambon 🏢\n" +
+          "• Golden Palace Ambon 🏨\n" +
+          "• Amaris Hotel Ambon 🏙\n" +
+          "• Everbright Hotel Ambon ✨\n" +
+          "• Hotel Santika Premiere Ambon 🌟";
+      }
+
+      // ** Default **
+      return "Maaf, saya belum punya info tentang itu 😅.\nCoba ketik 'wisata di Ambon', 'pantai', 'kuliner', atau nama tempat spesifik seperti 'Benteng Victoria' untuk info lengkap!";
+    }
+
+    // Enter untuk kirim
+    userInput.addEventListener("keypress", function (e) {
+      if (e.key === "Enter") sendMessage();
+    });
+  </script>
+</body>
+</html>
